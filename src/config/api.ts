@@ -1,0 +1,1 @@
+export const API_URL = "https://script.google.com/macros/s/AKfycbwRL14NEHs5DiH4KAUsjpaM2GkQDDTNBtGh0Jq5OyKQ1RpDVH9wvehp1R4uRoZBLJFO/exec";
