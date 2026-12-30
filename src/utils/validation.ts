@@ -4,7 +4,6 @@ import type {
 } from "../types/recruitment";
 
 import type {
-  EmploymentDetails,
   EducationQualifications,
 } from "../types/ict";
 

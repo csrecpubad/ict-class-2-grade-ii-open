@@ -85,13 +85,6 @@ function App() {
      ICT EMPLOYMENT DETAILS
   ===================================================== */
 
-  const [employmentDetails, setEmploymentDetails] = useState<EmploymentDetails>(
-    {
-      currentPosition: "",
-      workplace: "",
-    },
-  );
-
   /* =====================================================
      ICT EDUCATION QUALIFICATIONS
   ===================================================== */
