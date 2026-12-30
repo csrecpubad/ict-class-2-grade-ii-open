@@ -1,4 +1,6 @@
+
 import { API_URL } from "../config/api";
+
 export interface SubmissionResponse {
   success: boolean;
   message: string;
@@ -10,33 +12,25 @@ export async function submitApplication(
   try {
     const response = await fetch(API_URL, {
       method: "POST",
-
       headers: {
         "Content-Type": "text/plain;charset=utf-8",
       },
-
       body: JSON.stringify(data),
     });
 
-    const result = await response.json();
+    const result: SubmissionResponse = await response.json();
 
     console.log("Server response:", result);
 
-    if (!result.success) {
-      return {
-        success: false,
-        message:
-          result.message ||
-          "Application submission failed.",
-      };
-    }
-
     return {
-      success: true,
+      success: result.success,
       message:
         result.message ||
-        "Application submitted successfully.",
+        (result.success
+          ? "Application submitted successfully."
+          : "Application submission failed."),
     };
+
   } catch (error) {
     console.error("Application submission error:", error);
 

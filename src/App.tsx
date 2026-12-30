@@ -85,11 +85,12 @@ function App() {
      ICT EMPLOYMENT DETAILS
   ===================================================== */
 
-const [employmentDetails, setEmploymentDetails] =
-  useState<EmploymentDetails>({
-    currentPosition: "",
-    workplace: "",
-  });
+  const [employmentDetails, setEmploymentDetails] = useState<EmploymentDetails>(
+    {
+      currentPosition: "",
+      workplace: "",
+    },
+  );
 
   /* =====================================================
      ICT EDUCATION QUALIFICATIONS
@@ -206,7 +207,6 @@ const [employmentDetails, setEmploymentDetails] =
     const validationErrors = validateForm({
       general: generalDetails,
       personal: personalDetails,
-      employment: employmentDetails,
       education: educationQualifications,
       declarationAccepted,
     });
@@ -241,196 +241,143 @@ const [employmentDetails, setEmploymentDetails] =
     ------------------------------------------------ */
 
     const submissionData: Record<string, string> = {
-  // =========================
-  // GENERAL INFORMATION
-  // =========================
+      // =========================
+      // GENERAL INFORMATION
+      // =========================
 
-  callingNumber:
-    generalDetails.callingNumber,
+      callingNumber: generalDetails.callingNumber,
 
-  email:
-    generalDetails.email,
+      email: generalDetails.email,
 
-  // =========================
-  // PERSONAL INFORMATION
-  // =========================
+      // =========================
+      // PERSONAL INFORMATION
+      // =========================
 
-  nameEnglish:
-    personalDetails.nameEnglish,
+      nameEnglish: personalDetails.nameEnglish,
 
-  nameSinhala:
-    personalDetails.nameSinhala,
+      nameSinhala: personalDetails.nameSinhala,
 
-  prefix:
-    personalDetails.prefix,
+      prefix: personalDetails.prefix,
 
-  fullNameEnglish:
-    personalDetails.fullNameEnglish,
+      fullNameEnglish: personalDetails.fullNameEnglish,
 
-  fullNameSinhala:
-    personalDetails.fullNameSinhala,
+      fullNameSinhala: personalDetails.fullNameSinhala,
 
-  nic:
-    personalDetails.nic,
+      nic: personalDetails.nic,
 
-  gender:
-    personalDetails.gender,
+      gender: personalDetails.gender,
 
-  civilStatus:
-    personalDetails.civilStatus,
+      civilStatus: personalDetails.civilStatus,
 
-  permanentAddress:
-    personalDetails.permanentAddress,
+      permanentAddress: personalDetails.permanentAddress,
 
-  appointmentAddress:
-    personalDetails.appointmentAddress,
+      appointmentAddress: personalDetails.appointmentAddress,
 
-  residentialDistrict:
-    personalDetails.residentialDistrict,
+      residentialDistrict: personalDetails.residentialDistrict,
 
-  mobile:
-    personalDetails.mobile,
+      mobile: personalDetails.mobile,
 
-  whatsapp:
-    personalDetails.whatsapp,
+      whatsapp: personalDetails.whatsapp,
 
-  birthday:
-    personalDetails.birthday,
+      birthday: personalDetails.birthday,
 
-  age:
-    personalDetails.age,
+      age: personalDetails.age,
 
-  // =========================
-  // EMPLOYMENT INFORMATION
-  // =========================
+      // =========================
+      // GCE A/L
+      // =========================
 
-  workplace:
-    employmentDetails.workplace,
+      alPassed: educationQualifications.alPassed,
 
-  currentPosition:
-    employmentDetails.currentPosition,
+      alStream: educationQualifications.alStream,
 
-  // =========================
-  // GCE A/L
-  // =========================
+      alSub1: educationQualifications.alSub1,
 
-  alPassed:
-    educationQualifications.alPassed,
+      alSub2: educationQualifications.alSub2,
 
-  alStream:
-    educationQualifications.alStream,
+      alSub3: educationQualifications.alSub3,
 
-  alSub1:
-    educationQualifications.alSub1,
+      // =========================
+      // DEGREE / MAIN QUALIFICATION
+      // =========================
 
-  alSub2:
-    educationQualifications.alSub2,
+      educationQualification: educationQualifications.qualification,
 
-  alSub3:
-    educationQualifications.alSub3,
+      university: educationQualifications.university,
 
-  // =========================
-  // DEGREE / MAIN QUALIFICATION
-  // =========================
+      specialization: educationQualifications.specialization,
 
-  educationQualification:
-    educationQualifications.qualification,
+      degreeEffectiveDate: educationQualifications.degreeEffectiveDate,
 
-  university:
-    educationQualifications.university,
+      // =========================
+      // POSTGRADUATE
+      // =========================
 
-  specialization:
-    educationQualifications.specialization,
+      postGraduateQualification:
+        educationQualifications.postGraduateQualification,
 
-  degreeEffectiveDate:
-    educationQualifications.degreeEffectiveDate,
+      postGraduateUniversity: educationQualifications.postGraduateUniversity,
 
-  // =========================
-  // POSTGRADUATE
-  // =========================
+      postGraduateSpecialization:
+        educationQualifications.postGraduateSpecialization,
 
-  postGraduateQualification:
-    educationQualifications.postGraduateQualification,
+      postGraduateEffectiveDate:
+        educationQualifications.postGraduateEffectiveDate,
 
-  postGraduateUniversity:
-    educationQualifications.postGraduateUniversity,
+      // =========================
+      // PROFESSIONAL INFORMATION
+      // =========================
 
-  postGraduateSpecialization:
-    educationQualifications.postGraduateSpecialization,
+      professionalMemberships: educationQualifications.professionalMemberships,
 
-  postGraduateEffectiveDate:
-    educationQualifications.postGraduateEffectiveDate,
+      professionalQualifications:
+        educationQualifications.professionalQualifications,
 
-  // =========================
-  // PROFESSIONAL INFORMATION
-  // =========================
+      professionalQualificationsOther:
+        educationQualifications.professionalQualificationsOther,
 
-  professionalMemberships:
-    educationQualifications.professionalMemberships,
+      technologySkills: educationQualifications.technologySkills,
 
-  professionalQualifications:
-    educationQualifications.professionalQualifications,
+      // =========================
+      // RESEARCH PAPER
+      // =========================
 
-  professionalQualificationsOther:
-    educationQualifications.professionalQualificationsOther,
+      researchPaperTopic: educationQualifications.researchPaper.topic,
 
-  technologySkills:
-    educationQualifications.technologySkills,
+      researchPaperYear: educationQualifications.researchPaper.year,
 
-  // =========================
-  // RESEARCH PAPER
-  // =========================
+      researchPaperType: educationQualifications.researchPaper.type,
 
-  researchPaperTopic:
-    educationQualifications.researchPaper.topic,
+      researchPaperInstitute:
+        educationQualifications.researchPaper.instituteOrMagazine,
 
-  researchPaperYear:
-    educationQualifications.researchPaper.year,
+      // =========================
+      // AWARDS
+      // =========================
 
-  researchPaperType:
-    educationQualifications.researchPaper.type,
+      awards: educationQualifications.awards,
 
-  researchPaperInstitute:
-    educationQualifications.researchPaper.instituteOrMagazine,
+      // =========================
+      // DECLARATION
+      // =========================
 
-  // =========================
-  // AWARDS
-  // =========================
+      declarationAccepted: declarationAccepted ? "Yes" : "No",
+    };
 
-  awards:
-    educationQualifications.awards,
+    // =========================
+    // SPECIALIZED ICT FIELDS
+    // =========================
 
-  // =========================
-  // DECLARATION
-  // =========================
+    educationQualifications.specializedFields.forEach((field) => {
+      submissionData[`${field.field} - Academic`] = field.academicCompleted;
 
-  declarationAccepted:
-    declarationAccepted ? "Yes" : "No",
-};
+      submissionData[`${field.field} - Experience Rating`] =
+        field.experienceRating !== null
+          ? field.experienceRating.toString()
+          : "";
+    });
 
-// =========================
-// SPECIALIZED ICT FIELDS
-// =========================
-
-educationQualifications.specializedFields.forEach(
-  (field) => {
-    submissionData[
-      `${field.field} - Academic`
-    ] = field.academicCompleted;
-
-    submissionData[
-      `${field.field} - Experience Rating`
-    ] =
-      field.experienceRating !== null
-        ? field.experienceRating.toString()
-        : "";
-  }
-);
-
-    console.log(
-  "FINAL SUBMISSION DATA",
-  submissionData
-);
+    console.log("FINAL SUBMISSION DATA", submissionData);
 
     toast.info("Submitting your application...");
 
@@ -470,7 +417,6 @@ educationQualifications.specializedFields.forEach(
       .filter(([key]) => key.startsWith("employment."))
       .map(([key, message]) => [key.replace("employment.", ""), message]),
   );
-
 
   /* =====================================================
      UI
@@ -521,13 +467,13 @@ educationQualifications.specializedFields.forEach(
               ICT EMPLOYMENT DETAILS
           ========================================== */}
 
-          <div data-section="employment">
+          {/* <div data-section="employment">
             <ICTEmploymentDetails
               value={employmentDetails}
               onChange={setEmploymentDetails}
               errors={employmentErrors}
             />
-          </div>
+          </div> */}
 
           {/* =========================================
               ICT EDUCATION QUALIFICATIONS

@@ -266,29 +266,6 @@ export function validatePersonalDetails(
 }
 
 /* =========================================================
-   EMPLOYMENT DETAILS
-========================================================= */
-
-export function validateEmploymentDetails(
-  data: EmploymentDetails
-): FormErrors {
-  const errors: FormErrors = {};
-
-  
-  errors.currentPosition = required(
-    data.currentPosition,
-    "Current service related position"
-  );
-  
-  errors.workplace = required(
-    data.workplace,
-    "Work place"
-  );
-
-  return removeEmptyErrors(errors);
-}
-
-/* =========================================================
    EDUCATION QUALIFICATIONS
 ========================================================= */
 
@@ -350,54 +327,54 @@ export function validateEducationQualifications(
      DEGREE / MAIN QUALIFICATION
   ======================================================= */
 
-  // errors.qualification =
-  //   required(
-  //     data.qualification,
-  //     "Education qualification"
-  //   );
+  errors.qualification =
+    required(
+      data.qualification,
+      "Education qualification"
+    );
 
   /* -----------------------------------------------
      University / Institute
   ------------------------------------------------ */
 
-  // errors.university =
-  //   required(
-  //     data.university,
-  //     "University / Institute / College"
-  //   );
+  errors.university =
+    required(
+      data.university,
+      "University / Institute / College"
+    );
 
   /* -----------------------------------------------
      Specialization / Major
   ------------------------------------------------ */
 
-  // errors.specialization =
-  //   required(
-  //     data.specialization,
-  //     "Specialization / Major"
-  //   );
+  errors.specialization =
+    required(
+      data.specialization,
+      "Specialization / Major"
+    );
 
   /* -----------------------------------------------
      Degree Effective Date
   ------------------------------------------------ */
 
-  // if (!data.degreeEffectiveDate.trim()) {
-  //   errors.degreeEffectiveDate =
-  //     "Degree effective date is required.";
-  // } else if (
-  //   !isValidDate(
-  //     data.degreeEffectiveDate
-  //   )
-  // ) {
-  //   errors.degreeEffectiveDate =
-  //     "Enter a valid degree effective date.";
-  // } else if (
-  //   isFutureDate(
-  //     data.degreeEffectiveDate
-  //   )
-  // ) {
-  //   errors.degreeEffectiveDate =
-  //     "Degree effective date cannot be in the future.";
-  // }
+  if (!data.degreeEffectiveDate.trim()) {
+    errors.degreeEffectiveDate =
+      "Degree effective date is required.";
+  } else if (
+    !isValidDate(
+      data.degreeEffectiveDate
+    )
+  ) {
+    errors.degreeEffectiveDate =
+      "Enter a valid degree effective date.";
+  } else if (
+    isFutureDate(
+      data.degreeEffectiveDate
+    )
+  ) {
+    errors.degreeEffectiveDate =
+      "Degree effective date cannot be in the future.";
+  }
 
   /* =======================================================
      POSTGRADUATE QUALIFICATION
@@ -632,7 +609,6 @@ export function validateEducationQualifications(
 export interface CompleteFormData {
   general: GeneralDetails;
   personal: PersonalDetails;
-  employment: EmploymentDetails;
   education: EducationQualifications;
   declarationAccepted: boolean;
 }
@@ -685,20 +661,6 @@ export function validateForm(
   /* -----------------------------------------------
      Employment Details
   ------------------------------------------------ */
-
-  const employmentErrors =
-    validateEmploymentDetails(
-      data.employment
-    );
-
-  Object.entries(
-    employmentErrors
-  ).forEach(
-    ([field, message]) => {
-      errors[`employment.${field}`] =
-        message;
-    }
-  );
 
   /* -----------------------------------------------
      Education Qualifications
