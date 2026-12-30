@@ -13,14 +13,14 @@ export default function Header() {
               </h3>
               <h1>Candidate Evaluation Management System (CEMS)</h1>
               <h2>
-                ශ්‍රී ලංකා තොරතුරු හා සන්නිවේදන තාක්ෂණ සේවයේ 2 පන්තිය II ශ්‍රේණියට බඳවා ගැනීමේ සීමිත තරග විභාගය - 2025(2026)
+                ශ්‍රී ලංකා තොරතුරු හා සන්නිවේදන තාක්ෂණ සේවයේ 2 පන්තිය II ශ්‍රේණියට බඳවා ගැනීමේ විවෘත තරග විභාගය - 2025(2026)
               </h2>
-              <h2> Limited Competitive Examination for Recruitment to Grade II of Class 2 of Sri Lanka Information and 
+              <h2> Open Competitive Examination for Recruitment to Grade II of Class 2 of Sri Lanka Information and 
                 Communication Technology Service - 2025(2026)
               </h2>
               <h2>
-                இலங்கை தகவல் மற்றும் தொடர்பாடல் தொழில்நுட்பச் சேவையின் வகுப்பு 2, 
-                தரம் II-க்கு ஆட்சேர்ப்பு செய்வதற்கான மட்டுப்படுத்தப்பட்ட போட்டிப் பரீட்சை - 2025(2026)
+                இலங்கை தகவல் மற்றும் தொடர்பாடல் தொழில்நுட்ப சேவையின் இரண்டாம் வகுப்பு, 
+                இரண்டாம் தரத்திற்கு ஆட்சேர்ப்பு செய்வதற்கான திறந்த போட்டிப் பரீட்சை - 2025 (2026)
               </h2>
             </div>
           </header>
