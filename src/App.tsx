@@ -2,7 +2,6 @@ import { useState } from "react";
 
 import PersonalDetails from "./components/personal/PersonalDetails";
 
-import ICTEmploymentDetails from "./components/ict/ICTEmploymentDetails";
 import ICTEducationQualifications from "./components/education/ICTEducationQualifications";
 
 import Declaration from "./components/declaration/Declaration";
@@ -21,7 +20,7 @@ import type {
   PersonalDetails as PersonalDetailsType,
 } from "./types/recruitment";
 
-import type { EmploymentDetails, EducationQualifications } from "./types/ict";
+import type { EducationQualifications } from "./types/ict";
 
 import Footer from "./components/fotter/Fotter";
 import Header from "./components/header/Header";
@@ -403,12 +402,6 @@ function App() {
     Object.entries(errors)
       .filter(([key]) => key.startsWith("education."))
       .map(([key, message]) => [key.replace("education.", ""), message]),
-  );
-
-  const employmentErrors = Object.fromEntries(
-    Object.entries(errors)
-      .filter(([key]) => key.startsWith("employment."))
-      .map(([key, message]) => [key.replace("employment.", ""), message]),
   );
 
   /* =====================================================
